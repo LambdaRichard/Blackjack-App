@@ -1,0 +1,48 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #064e3b;
+  color: white;
+  text-align: center;
+}
+
+.table {
+  max-width: 800px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  min-height: 120px;
+  margin: 20px 0;
+}
+
+.card {
+  width: 80px;
+  height: 110px;
+  background: white;
+  color: black;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.card.hidden {
+  background: #1e293b;
+  color: white;
+}
+
+.controls button {
+  padding: 12px 22px;
+  margin: 8px;
+  border: none;
+  border-radius: 6px;
+  background: #facc15;
+  cursor: pointer;
+  font-weight: bold;
+}

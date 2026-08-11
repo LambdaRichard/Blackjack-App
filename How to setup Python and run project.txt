@@ -1,0 +1,22 @@
+Navigate web site to https://www.python.org/downloads/release/python-3146/
+
+Roll until end and click on Download Python install manager
+
+                   click on Download Installer (MSIX)
+
+Go to download folder and double click on python-manager-26.3msix
+
+Note: if you can't download this file, just find it under games/python-manager-26.3msix
+
+navigate to games\blackjack-app folder:
+
+Right click and select Open terminal.
+
+\games\blackjack-app>pip install flask flask-cors
+\games\blackjack-app>python backend\app.py
+
+navigate and right click on folder \games\blackjack-app\frontend\index.html 
+
+select open with Google, the game will display
+
+

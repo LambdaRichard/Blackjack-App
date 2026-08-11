@@ -1,0 +1,83 @@
+function getFaceCardArt(rank, suitSymbol, suit) {
+  if (rank === "J") {
+    if (suit === Hearts || suit === Heart){
+     return (
+      '<div class="jack-image-wrap">' +
+      '<img class="jack-image" src="../static/jack-card-co.png" alt="Jack card">' +
+      '</div>'
+     );
+    }else if (suit === Diamonds || suit === Diamond){
+     return (
+      '<div class="jack-image-wrap">' +
+      '<img class="jack-image" src="../static/jack-card-ro.png" alt="Jack card">' +
+      '</div>'
+     );
+    }else if (suit === "Spades || suit === Spade"){
+     return (
+      '<div class="jack-image-wrap">' +
+      '<img class="jack-image" src="../static/jack-card-bich.png" alt="Jack card">' +
+      '</div>'
+     );
+    } else {
+     return (
+      '<div class="jack-image-wrap">' +
+      '<img class="jack-image" src="../static/jack-card-chuong.png" alt="Jack card">' +
+      '</div>'
+     );
+    }
+  } else if (rank === "Q") {
+    if (suit === Hearts || suit === Heart){
+     return (
+      '<div class="queen-image-wrap">' +
+      '<img class="queen-image" src="../static/queen-card.png" 	alt="Queen card">' +
+      '</div>'
+     );
+    }else if (suit === Diamonds || suit === Diamond){
+     return (
+      '<div class="queen-image-wrap">' +
+      '<img class="queen-image" src="../static/queen-card-ro.png" alt="Queen card">' +
+      '</div>'
+     );
+    }else if (suit === "Spades || suit === Spade"){
+     return (
+      '<div class="queen-image-wrap">' +
+      '<img class="queen-image" src="../static/queen-card-bich.png" alt="Queen card">' +
+      '</div>'
+     );
+    } else{
+     return (
+      '<div class="queen-image-wrap">' +
+      '<img class="queen-image" src="../static/queen-card-chuong.png" alt="Queen card">' +
+      '</div>'
+     );
+    }
+  } else if (rank === "K") {
+    if (suit === Hearts || suit === Heart){
+     return (
+      '<div class="king-image-wrap">' +
+      '<img class="king-image" src="../static/king-card.png" alt="King card">' +
+      '</div>'
+     );
+    }else if (suit === Diamonds || suit === Diamond){
+     return (
+      '<div class="king-image-wrap">' +
+      '<img class="king-image" src="../static/king-card-ro.png" alt="King card">' +
+      '</div>'
+     );
+    }else if (suit === "Spades || suit === Spade"){
+     return (
+      '<div class="king-image-wrap">' +
+      '<img class="king-image" src="../static/king-card-bich.png" alt="King card">' +
+      '</div>'
+     );
+    } else{
+     return (
+      '<div class="king-image-wrap">' +
+      '<img class="king-image" src="../static/king-card-chuong.png" alt="King card">' +
+      '</div>'
+     );
+    }
+  }
+
+  return '<div class="card-suit">' + suitSymbol + '</div>';
+}
