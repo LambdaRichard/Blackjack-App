@@ -31,3 +31,8 @@ def hand_value(hand):
         aces -= 1
 
     return value
+
+
+def is_blackjack(hand):
+    """A natural Blackjack is exactly two cards totaling 21."""
+    return len(hand) == 2 and hand_value(hand) == 21

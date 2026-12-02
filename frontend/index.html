@@ -8,14 +8,14 @@
 <body>
   <main class="table">
     <h1>Blackjack</h1>
-   <div class="money-panel">
-     <p>Money: $<span id="money">1000</span></p>
+    <div class="money-panel">
+      <p>Money: $<span id="money">1000</span></p>
 
-     <label>Bet Amount</label>
-     <input id="betAmount" type="number" value="50" min="1">
+      <label for="betAmount">Bet Amount</label>
+      <input id="betAmount" type="number" value="50" min="1">
 
-     <p>Current Bet: $<span id="currentBet">0</span></p>
-   </div>
+      <p>Current Bet: $<span id="currentBet">0</span></p>
+    </div>
     <section>
       <h2>Dealer: <span id="dealerValue">?</span></h2>
       <div id="dealerCards" class="cards"></div>
@@ -34,11 +34,9 @@
       <button onclick="stand()">Stand</button>
       <button onclick="newGame()">New Game</button>
     </div>
- 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="app.js?v=2"></script>
-  <!-- <script src="{{ url_for('static', filename='app.js') }}?v=2">></script>
- </main> 
+  </main>
+
+  <script src="app.js"></script>
 
 </body>
 </html>

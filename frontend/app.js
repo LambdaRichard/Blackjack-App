@@ -1,27 +1,28 @@
+const API_URL = "http://127.0.0.1:5000";
+
 async function deal() {
   const bet = document.getElementById("betAmount").value;
-  const response = await fetch("http://127.0.0.1:5000/deal", {
-     method: "POST",
-     headers: {
-       "Content-Type": "application/json"
-     },
+  const response = await fetch(API_URL + "/deal", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
 
-     body: JSON.stringify({ bet: bet 
-     })
-   });
+    body: JSON.stringify({ bet: bet })
+  });
 
   const data = await response.json();
   updateGame(data);
 }
 
 async function hit() {
-  const response = await fetch("http://127.0.0.1:5000/hit", { method: "POST" });
+  const response = await fetch(API_URL + "/hit", { method: "POST" });
   const data = await response.json();
   updateGame(data);
 }
 
 async function stand() {
-  const response = await fetch("http://127.0.0.1:5000/stand", { method: "POST" });
+  const response = await fetch(API_URL + "/stand", { method: "POST" });
   const data = await response.json();
   updateGame(data);
 }
@@ -45,10 +46,10 @@ function renderCards(elementId, cards) {
     const cardElement = document.createElement("div");
     cardElement.className = "card";
     if (elementId === "dealerCards") {
-       cardElement.classList.add("dealer-card");
+      cardElement.classList.add("dealer-card");
     } else {
-       cardElement.classList.add("player-card");
-}
+      cardElement.classList.add("player-card");
+    }
     cardElement.style.animationDelay = index * 120 + "ms";
     if (card.rank === "?") {
       cardElement.classList.add("hidden");
@@ -75,64 +76,57 @@ function renderCards(elementId, cards) {
   });
 }
 
-
-
-  
 function getSuitSymbol(suit) {
   if (suit === "Hearts") return "&hearts;";
   if (suit === "Diamonds") return "&diams;";
   if (suit === "Clubs") return "&clubs;";
   if (suit === "Spades") return "&spades;";
 
-  if (suit === "Heart") return "&hearts;";
-  if (suit === "Diamond") return "&diams;";
-  if (suit === "Club") return "&clubs;";
-  if (suit === "Spade") return "&spades;";
-
   return "?";
 }
 
 function getSuitColor(suit) {
-  if (
-    suit === "Hearts" ||
-    suit === "Diamonds" ||
-    suit === "Heart" ||
-    suit === "Diamond"
-  ) {
+  if (suit === "Hearts" || suit === "Diamonds") {
     return "red-card";
   }
 
   return "black-card";
 }
 
+// Image files use Vietnamese suit names: co = hearts, ro = diamonds, bich = spades, chuong = clubs
+const SUIT_FILE_NAMES = {
+  Hearts: "co",
+  Diamonds: "ro",
+  Spades: "bich",
+  Clubs: "chuong"
+};
+
+const FACE_CARD_NAMES = {
+  J: "jack",
+  Q: "queen",
+  K: "king"
+};
+
 function getFaceCardArt(rank, suitSymbol, suit) {
-  if (rank === "J") {
-    return (
-      '<div class="jack-image-wrap">' +
-      '<img class="jack-image" src="../static/jack-card-co.png" alt="Jack card">' +
-      '</div>'
-     )
+  const faceName = FACE_CARD_NAMES[rank];
+  const suitName = SUIT_FILE_NAMES[suit];
+
+  if (!faceName || !suitName) {
+    return '<div class="card-suit">' + suitSymbol + '</div>';
   }
 
-  if (rank === "Q") {
-     return (
-      '<div class="queen-image-wrap">' +
-      '<img class="queen-image" src="../static/queen-card.png" 	alt="Queen card">' +
-      '</div>'
-     );
-  }
-  if (rank === "K") {
-    return (
-      '<div class="king-image-wrap">' +
-      '<img class="king-image" src="../static/king-card-co.png" alt="King card">' +
-      '</div>'
-     );
-  }
+  const imagePath = "../static/" + faceName + "-card-" + suitName + ".png";
+  const altText = faceName.charAt(0).toUpperCase() + faceName.slice(1) + " of " + suit;
 
-  return '<div class="card-suit">' + suitSymbol + '</div>';
+  return (
+    '<div class="' + faceName + '-image-wrap">' +
+      '<img class="' + faceName + '-image" src="' + imagePath + '" alt="' + altText + '">' +
+    '</div>'
+  );
 }
+
 async function newGame() {
-  const response = await fetch("http://127.0.0.1:5000/new-game", {
+  const response = await fetch(API_URL + "/new-game", {
     method: "POST"
   });
 
