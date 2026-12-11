@@ -2,7 +2,7 @@
 
 A full-stack Blackjack game with a Python **Flask** REST API backend and a **JavaScript / HTML / CSS** frontend.
 
-<!-- Add a screenshot of the game here, e.g.: ![Blackjack screenshot](screenshot.png) -->
+![Blackjack screenshot](screenshot.png)
 
 ## Features
 
