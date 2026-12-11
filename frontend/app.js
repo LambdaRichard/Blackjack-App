@@ -1,30 +1,33 @@
 const API_URL = "http://127.0.0.1:5000";
 
-async function deal() {
+async function callApi(path, payload) {
+  const options = { method: "POST" };
+  if (payload) {
+    options.headers = { "Content-Type": "application/json" };
+    options.body = JSON.stringify(payload);
+  }
+
+  try {
+    const response = await fetch(API_URL + path, options);
+    const data = await response.json();
+    updateGame(data);
+  } catch (err) {
+    document.getElementById("status").textContent =
+      "Can't reach the server. Start it with: python backend/app.py";
+  }
+}
+
+function deal() {
   const bet = document.getElementById("betAmount").value;
-  const response = await fetch(API_URL + "/deal", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-
-    body: JSON.stringify({ bet: bet })
-  });
-
-  const data = await response.json();
-  updateGame(data);
+  return callApi("/deal", { bet: bet });
 }
 
-async function hit() {
-  const response = await fetch(API_URL + "/hit", { method: "POST" });
-  const data = await response.json();
-  updateGame(data);
+function hit() {
+  return callApi("/hit");
 }
 
-async function stand() {
-  const response = await fetch(API_URL + "/stand", { method: "POST" });
-  const data = await response.json();
-  updateGame(data);
+function stand() {
+  return callApi("/stand");
 }
 
 function updateGame(data) {
@@ -125,11 +128,6 @@ function getFaceCardArt(rank, suitSymbol, suit) {
   );
 }
 
-async function newGame() {
-  const response = await fetch(API_URL + "/new-game", {
-    method: "POST"
-  });
-
-  const data = await response.json();
-  updateGame(data);
+function newGame() {
+  return callApi("/new-game");
 }
